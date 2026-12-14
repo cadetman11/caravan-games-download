@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caravan Games: download the launcher</title>
+<meta name="description" content="The free launcher for Road to Jerusalem and Play Chip Casino, for Windows, Mac and Linux.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <a class="brand" href="#top"><img src="icon.png" alt="" width="30" height="30">Caravan Games</a>
+  <nav><a href="#games">Games</a><a href="#download">Download</a><a href="#help">Help</a></nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <img src="jerusalem.svg" alt="The walls and golden dome of Jerusalem at sunset, with two camels on the road">
+    <div class="over">
+      <h1>Road to Jerusalem</h1>
+      <p>Sword fights, errands and a long story in the lands around Jerusalem, about 1170. Free in the Caravan Games launcher.</p>
+      <a id="get" class="button" href="#download">Download the launcher</a>
+      <small id="getNote">Free for Windows, Mac and Linux</small>
+    </div>
+  </section>
+
+  <section id="games">
+    <h2>The games</h2>
+    <div class="cards">
+      <article>
+        <img src="jerusalem.svg" alt="">
+        <h3>Road to Jerusalem</h3>
+        <p>A 3D sword-fighting adventure. Run errands, follow the story, buy a house and take on quests with friends.</p>
+        <span>Play online or offline</span>
+      </article>
+      <article>
+        <img src="casino.svg" alt="">
+        <h3>Play Chip Casino</h3>
+        <p>Cards, tables, races, poker and more, played with pretend chips. Never real money.</p>
+        <span>Needs the internet</span>
+      </article>
+    </div>
+  </section>
+
+  <section class="points">
+    <div><h3>One account</h3><p>Pick a name and password once. Both games use it.</p></div>
+    <div><h3>Friends</h3><p>See who is on and play together.</p></div>
+    <div><h3>Updates itself</h3><p>A button in the launcher brings you the newest version.</p></div>
+  </section>
+
+  <section id="download">
+    <h2>Download</h2>
+    <div class="systems">
+      <article data-os="windows">
+        <h3>Windows</h3>
+        <p>Windows 10 or 11, 64-bit</p>
+        <a class="button" href="https://github.com/cadetman11/caravan-games-download/raw/main/CaravanGames-Windows.7z">Download for Windows</a>
+        <small>104 MB</small>
+        <ol>
+          <li>Unpack the file. Windows 11 does it with <b>Extract All</b>; on Windows 10 use the free 7-Zip.</li>
+          <li>Open the folder and double-click <b>Caravan Games.exe</b>.</li>
+          <li>If Windows warns you, choose <b>More info</b>, then <b>Run anyway</b>.</li>
+        </ol>
+      </article>
+      <article data-os="mac">
+        <h3>Mac</h3>
+        <p>Apple chip, M1 or newer</p>
+        <a class="button" href="https://github.com/cadetman11/caravan-games-download/raw/main/CaravanGames-Setup.dmg">Download for Mac</a>
+        <small>93 MB</small>
+        <ol>
+          <li>Open the file and drag <b>Caravan Games</b> onto Applications.</li>
+          <li>Open it from Applications.</li>
+          <li>When the Mac blocks it, go to <b>System Settings, Privacy &amp; Security</b> and choose <b>Open Anyway</b>.</li>
+        </ol>
+      </article>
+      <article data-os="linux">
+        <h3>Linux</h3>
+        <p>64-bit</p>
+        <a class="button" href="https://github.com/cadetman11/caravan-games-download/raw/main/CaravanGames-Linux.tar.xz">Download for Linux</a>
+        <small>90 MB</small>
+        <ol>
+          <li>Unpack it: <b>tar -xf CaravanGames-Linux.tar.xz</b></li>
+          <li>In the <b>CaravanGames</b> folder, run <b>./caravan-games</b>.</li>
+          <li>Or run <b>sh install.sh</b> once to add it to your menu.</li>
+        </ol>
+      </article>
+    </div>
+  </section>
+
+  <section id="help">
+    <h2>Help</h2>
+    <h3>Why does my computer warn me?</h3>
+    <p>The launcher is free and is not signed with a paid developer certificate, so your computer warns you the first time. Only download it from this page.</p>
+    <h3>Which password should I use?</h3>
+    <p>Choose one of 8 characters or more that you do not use anywhere else.</p>
+    <h3>Can I play on a phone?</h3>
+    <p>The launcher is for computers only.</p>
+  </section>
+</main>
+
+<footer>Caravan Games</footer>
+<script src="page.js"></script>
+</body>
+</html>
