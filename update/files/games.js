@@ -59,20 +59,23 @@ async function copySite(fetch, address, folder, progress) {
 
   // Fetch everything a page or style sheet names, and point it at the local copy.
   async function rewrite(text, from, name, kind) {
-    const wanted = [];
+    const wanted = [], sheets = new Set();
     if (kind !== '.css')
       for (const tag of text.matchAll(/<(script|img|audio|video|source|link)\b[^>]*>/gi)) {
         const rel = /\brel\s*=\s*["']?([a-z- ]+)/i.exec(tag[0])?.[1] || '';
         if (tag[1].toLowerCase() === 'link' && !/stylesheet|icon|preload|manifest/i.test(rel)) continue;
         const link = /\b(?:src|href)\s*=\s*(["'])(.*?)\1/i.exec(tag[0])?.[2];
         if (link) wanted.push(link);
+        if (link && /stylesheet/i.test(rel)) sheets.add(link);
       }
     for (const m of text.matchAll(/url\(\s*(["']?)([^"')]+)\1\s*\)/gi)) wanted.push(m[2]);
     for (const link of new Set(wanted)) {
       if (/^(data:|blob:|#|javascript:)/i.test(link)) continue;
       const url = new URL(link, from);
       if (url.protocol !== 'https:' && url.protocol !== 'http:') continue;
-      const local = await take(url);
+      // a style sheet from elsewhere may have no ending, and is refused unless it is served as one
+      const unnamed = sheets.has(link) && url.origin !== base.origin && !/\.css$/i.test(url.pathname);
+      const local = await take(url, unnamed ? nameFor(url) + '.css' : undefined);
       text = text.split(link).join(path.posix.relative(path.posix.dirname(name), local));
     }
     // a copied file no longer matches a fingerprint made for the original

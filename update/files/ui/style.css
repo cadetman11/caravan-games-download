@@ -22,8 +22,8 @@ small { color: #a8977a; }
 header { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; padding: 0 16px; background: #241911; border-bottom: 1px solid #4a3822; }
 .brand { font-size: 19px; color: #e2bd6c; }
 .grow { flex: 1; }
-#connection::before, #people i { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #6d6256; margin-right: 6px; }
-#connection.on::before, #people .on i { background: #8fcf6a; }
+#connection::before, .face i { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #6d6256; margin-right: 6px; }
+#connection.on::before, li.on .face i { background: #8fcf6a; }
 nav, aside { overflow-y: auto; padding: 12px; background: #1e150e; display: flex; flex-direction: column; }
 nav { border-right: 1px solid #3b2c1b; }
 aside { border-left: 1px solid #3b2c1b; }
@@ -31,8 +31,8 @@ aside { border-left: 1px solid #3b2c1b; }
 #list button { display: flex; gap: 10px; align-items: center; width: 100%; text-align: left; background: none; border-color: transparent; padding: 6px; }
 #list button.chosen { background: #3a2a1c; border-color: #8a7040; }
 #list img { width: 52px; height: 34px; object-fit: cover; border-radius: 3px; }
-#list span, #people span { display: flex; flex-direction: column; min-width: 0; }
-#list b, #people b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
+#list span, .words { display: flex; flex-direction: column; min-width: 0; }
+#list b, .words b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
 
 main { overflow-y: auto; padding-bottom: 24px; }
 #hero { position: relative; height: 44vh; min-height: 220px; background: #2b1d12; }
@@ -49,13 +49,36 @@ header button { padding: 4px 12px; }
 #ownerBar { display: flex; gap: 10px; padding: 0 24px; margin-top: 16px; }
 
 #people { flex: 1; }
-#people li { display: flex; align-items: center; gap: 4px; padding: 6px 2px; }
-#people li span { flex: 1; }
-#people li.off b { color: #9a8c76; }
-#people li button { padding: 2px 8px; font-size: 12px; visibility: hidden; }
-#people li:hover button, #people li:focus-within button { visibility: visible; }
-#people .empty { color: #a8977a; }
-#friendForm { display: flex; gap: 6px; padding-top: 8px; }
+#people li, #found li { display: flex; align-items: center; gap: 6px; padding: 6px 2px; }
+.words { flex: 1; }
+.words small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+li.off .words b { color: #9a8c76; }
+#people li button, #found li button { padding: 2px 8px; font-size: 12px; white-space: nowrap; }
+#people li button:not(.keep) { display: none; }
+#people li:hover button, #people li:focus-within button { display: block; }
+.empty { color: #a8977a; }
+#results { padding-top: 10px; border-bottom: 1px solid #3b2c1b; margin-bottom: 8px; }
+
+.face { position: relative; flex: none; width: 32px; height: 32px; border-radius: 50%; background: #4a3822; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #e2bd6c; }
+.face img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.face i { position: absolute; right: -2px; bottom: -1px; margin: 0; width: 10px; height: 10px; border: 2px solid #1e150e; }
+#me { display: flex; align-items: center; gap: 8px; background: none; border-color: transparent; padding: 3px 8px; }
+#me .face { width: 28px; height: 28px; }
+
+.you { display: flex; align-items: center; gap: 12px; font-size: 18px; margin-bottom: 12px; }
+#profile h2 { margin-top: 10px; }
+#myFace .face { width: 96px; height: 96px; font-size: 36px; }
+#hours li { display: flex; justify-content: space-between; gap: 12px; padding: 4px 2px; border-bottom: 1px solid #3b2c1b; }
+#profileNote, #chatNote { min-height: 20px; color: #ffcf8a; margin-top: 6px; }
+#profile .bar { margin-top: 8px; }
+#messages { height: 46vh; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 10px; background: #17100b; border-radius: 6px; }
+#messages li { max-width: 80%; }
+#messages li.mine { align-self: flex-end; text-align: right; }
+#messages li.empty { align-self: center; }
+#messages p { display: inline-block; text-align: left; white-space: pre-wrap; overflow-wrap: anywhere; padding: 7px 11px; border-radius: 10px; background: #3a2a1c; }
+#messages .mine p { background: #8d2f24; color: #fff4da; }
+#messages small { display: block; font-size: 11px; }
+#chatForm { display: flex; gap: 8px; }
 
 dialog { margin: auto; width: 440px; max-height: 90vh; overflow-y: auto; color: inherit; background: #241911; border: 2px solid #c9a45c; border-radius: 8px; padding: 20px; }
 dialog::backdrop { background: rgba(8,5,3,.7); }

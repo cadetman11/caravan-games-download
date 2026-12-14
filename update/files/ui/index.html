@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https:; style-src 'self'; script-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data:; style-src 'self'; script-src 'self'">
 <title>Caravan Games</title>
 <link rel="stylesheet" href="style.css">
 </head>
@@ -28,7 +28,7 @@
     <span class="grow"></span>
     <span id="version"></span>
     <button id="update">Check for updates</button>
-    <span id="me"></span>
+    <button id="me" title="Your profile"></button>
     <button id="signOut">Sign out</button>
   </header>
   <nav>
@@ -57,8 +57,9 @@
   </main>
   <aside>
     <h2>Friends</h2>
+    <form id="friendForm"><input id="friendName" maxlength="16" placeholder="Search for people" aria-label="Search for people" autocomplete="off"></form>
+    <div id="results" hidden><h2>Search results</h2><ul id="found"></ul></div>
     <ul id="people"></ul>
-    <form id="friendForm"><input id="friendName" maxlength="16" placeholder="Add a friend by name" aria-label="Friend's name"><button>Add</button></form>
   </aside>
 </div>
 
@@ -85,6 +86,23 @@
     <p id="addNote" role="status"></p>
     <div class="bar"><button class="main" id="addSend">Add</button><button type="button" id="addCancel">Cancel</button></div>
   </form>
+</dialog>
+
+<dialog id="profile">
+  <h2>Your profile</h2>
+  <div class="you"><span id="myFace"></span><b id="myName"></b></div>
+  <div class="bar"><button class="main" id="choosePicture">Choose picture</button><button id="removePicture">Remove picture</button></div>
+  <h2>Hours played</h2>
+  <ul id="hours"></ul>
+  <p id="profileNote" role="status"></p>
+  <div class="bar"><button id="profileClose">Close</button></div>
+</dialog>
+
+<dialog id="chat">
+  <div class="you"><span id="chatFace"></span><b id="chatName"></b><span class="grow"></span><button id="chatClose">Close</button></div>
+  <ul id="messages"></ul>
+  <p id="chatNote" role="status"></p>
+  <form id="chatForm"><input id="chatText" maxlength="500" placeholder="Write a message" aria-label="Message" autocomplete="off"><button class="main">Send</button></form>
 </dialog>
 
 <script src="app.js"></script>

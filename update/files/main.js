@@ -1,6 +1,6 @@
 'use strict';
 /* The Caravan Games launcher: one sign-in, a library of games, downloads for playing offline, friends. */
-const { app, BrowserWindow, ipcMain, net, protocol, session, shell, Menu, dialog } = require('electron');
+const { app, BrowserWindow, ipcMain, net, protocol, session, shell, Menu, dialog, nativeImage, Notification } = require('electron');
 const fs = require('fs');
 const path = require('path');
 const { pathToFileURL } = require('url');
@@ -18,7 +18,7 @@ const BUILT_IN = [
   { id: 'jerusalem', kind: 'web', name: 'Road to Jerusalem', url: 'https://road-to-jerusalem.onrender.com/', offline: true,
     blurb: 'A 3D sword-fighting adventure around Jerusalem, about 1170. Errands, a long story, houses to buy, and quests with friends.',
     art: 'jerusalem.svg' },
-  { id: 'casino', kind: 'web', name: 'Play Chip Casino', url: SERVER + '/', offline: false,
+  { id: 'casino', kind: 'web', name: 'Play Chip Casino', url: SERVER + '/', offline: false, needsNet: true,
     blurb: 'Cards, tables, races, poker and more with pretend chips, never real money. Shared with friends, so it needs the internet.',
     art: 'casino.svg' },
 ];
@@ -37,6 +37,12 @@ const windows = new Map();   // id -> open game window
 const running = new Map();   // id -> how to stop a program that is running
 let update = { version: '', busy: false };   // a newer launcher that can be had
 const busy = new Map();      // id -> how a download is going
+let pictures = {};     // lower-case name -> { at, data } of the profile pictures seen
+let pending = {};      // lower-case name -> { game id: seconds played, not yet told to the server }
+let found = null;      // the people the last search turned up
+let chatWith = '';     // whose messages are open
+let chat = null;
+let unreadSeen = {};   // lower-case name -> messages already announced
 
 const gameFolder = id => file('games', id);
 const allGames = () => {
@@ -48,14 +54,37 @@ const allGames = () => {
 };
 const find = id => allGames().find(g => g.id === id);
 const playing = () => [...running.keys(), ...windows.keys()].at(-1) || '';
+const me = () => (account ? account.name.toLowerCase() : '');
+
+/* ---------- hours played ---------- */
+let tickedAt = Date.now();
+/** Adds the time since the last tick to every game that is open. Counted here, so offline play counts too. */
+function clock() {
+  const now = Date.now(), passed = (now - tickedAt) / 1000;
+  tickedAt = now;
+  const open = new Set([...windows.keys(), ...running.keys()]);
+  if (!account || !open.size || passed > 30) return;   // a longer gap means the computer was asleep
+  const mine = (pending[me()] ||= {});
+  for (const id of open) mine[id] = (mine[id] || 0) + passed;
+  write('played.json', pending);
+}
+const played = id => Math.floor((catalog?.played?.[id] || 0) + (pending[me()]?.[id] || 0));
+
+/** A stored picture as something an <img> can show. */
+function face(name) {
+  const kept = pictures[String(name).toLowerCase()];
+  return kept?.data ? `data:image/${kept.data.startsWith('/9j/') ? 'jpeg' : 'png'};base64,${kept.data}` : '';
+}
+const withFace = p => ({ ...p, face: face(p.name) });
 
 function state(note) {
   return {
-    account: account && { name: account.name }, version: VERSION, update, online, owner: !!catalog?.owner, system: games.SYSTEM, note,
-    people: online ? catalog?.people || [] : [],
+    account: account && { name: account.name, face: face(account.name) }, version: VERSION, update, online, owner: !!catalog?.owner, system: games.SYSTEM, note,
+    people: online ? (catalog?.people || []).map(withFace) : [],
+    found: found && found.map(withFace), chatWith, chat: chat && { ...chat, face: face(chat.name) },
     games: account ? allGames().map(g => ({
       ...g, builtIn: BUILT_IN.some(b => b.id === g.id), installed: !!library[g.id], busy: busy.get(g.id) || '',
-      open: windows.has(g.id) || running.has(g.id),
+      open: windows.has(g.id) || running.has(g.id), seconds: played(g.id),
     })) : [],
   };
 }
@@ -88,13 +117,34 @@ async function ask(body = {}) {
         return again;
       }
     }
-    let reply = await post('/api/studio/launcher', { session: ticket, playing: playing(), ...body });
+    clock();
+    // the time played goes along with one call at a time, so it is not counted twice
+    const who = me(), sending = {};
+    if (!telling) for (const [id, seconds] of Object.entries(pending[who] || {})) if (seconds >= 1) sending[id] = Math.floor(seconds);
+    const counted = Object.keys(sending).length > 0;
+    if (counted) telling = true;
+    let reply;
+    try { reply = await post('/api/studio/launcher', { session: ticket, playing: playing(), played: sending, ...body }); }
+    finally { if (counted) telling = false; }
     if (reply.status === 401) { ticket = null; return ask(body); }
     if (reply.status === 404) return { error: 'The server does not have the launcher part yet.' };
     online = true;
     if (reply.status !== 200) return { error: reply.data.error || 'That did not work.' };
-    catalog = reply.data;
+    if (who !== me()) return {};   // signed out, or someone else signed in, while this was on its way
+    if (counted) {
+      for (const [id, seconds] of Object.entries(sending)) pending[who][id] -= seconds;
+      write('played.json', pending);
+    }
+    const { found: people, chat: talk, pictures: sent, ...rest } = reply.data;
+    catalog = rest;
     write('catalog.json', catalog);
+    if (people) found = people;
+    if (talk && talk.name.toLowerCase() === chatWith.toLowerCase()) chat = talk;
+    if (sent) {
+      for (const [name, picture] of Object.entries(sent)) pictures[name] = picture;
+      write('pictures.json', pictures);
+    } else await fetchPictures();
+    announce();
     return {};
   } catch {
     online = false;
@@ -103,9 +153,42 @@ async function ask(body = {}) {
 }
 
 const refresh = async () => { if (account) { await ask(); tell(); } };
+let telling = false;
+
+/** Pictures are fetched only when they are new or have changed. */
+async function fetchPictures() {
+  const shown = [...(catalog?.people || []), ...(found || []), { name: account.name, picture: catalog?.picture || 0 }];
+  const wanted = shown.filter(p => (p.picture || 0) !== (pictures[p.name.toLowerCase()]?.at || 0)).map(p => p.name);
+  if (wanted.length) await ask({ do: 'pictures', names: [...new Set(wanted)].slice(0, 50) });
+}
+
+/** A notice from the computer when a message arrives while the launcher is not in front. */
+function announce() {
+  for (const p of catalog?.people || []) {
+    const before = unreadSeen[p.name] || 0;
+    unreadSeen[p.name] = p.unread || 0;
+    if ((p.unread || 0) > before && win && !win.isFocused() && Notification.isSupported())
+      new Notification({ title: 'Caravan Games', body: `New message from ${p.name}` }).show();
+  }
+}
+
+async function choosePicture() {
+  const picked = await dialog.showOpenDialog(win, { title: 'Choose a profile picture', properties: ['openFile'],
+    filters: [{ name: 'Pictures', extensions: ['jpg', 'jpeg', 'png'] }] });
+  if (picked.canceled) return {};
+  const image = nativeImage.createFromPath(picked.filePaths[0]);
+  if (image.isEmpty()) return { error: 'That file could not be read as a picture. Use a JPEG or PNG.' };
+  const { width, height } = image.getSize(), side = Math.min(width, height);
+  const small = image.crop({ x: Math.floor((width - side) / 2), y: Math.floor((height - side) / 2), width: side, height: side })
+    .resize({ width: 96, height: 96, quality: 'best' });
+  return ask({ do: 'picture', data: small.toJPEG(82).toString('base64') });
+}
 
 function signOut() {
-  account = ticket = catalog = null;
+  clock();
+  account = ticket = catalog = found = chat = null;
+  chatWith = '';
+  unreadSeen = {};
   for (const w of windows.values()) w.destroy();
   fs.rmSync(file('account.json'), { force: true });
   fs.rmSync(file('catalog.json'), { force: true });
@@ -117,13 +200,24 @@ const TYPES = { '.html': 'text/html', '.htm': 'text/html', '.js': 'text/javascri
   '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.gif': 'image/gif', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.ico': 'image/x-icon',
   '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.wav': 'audio/wav', '.mp4': 'video/mp4', '.woff': 'font/woff', '.woff2': 'font/woff2', '.wasm': 'application/wasm', '.glb': 'model/gltf-binary' };
 
+/** The downloaded casino still talks to the casino server: its calls, and anything not stored here, are passed on. */
+async function passOn(request, url) {
+  const post = request.method === 'POST';
+  try {
+    const reply = await net.fetch(SERVER + url.pathname + url.search, { method: post ? 'POST' : 'GET', cache: 'no-store', signal: request.signal,
+      headers: post ? { 'Content-Type': 'application/json' } : {}, body: post ? await request.arrayBuffer() : undefined });
+    return new Response(reply.body, { status: reply.status, headers: { 'Content-Type': reply.headers.get('content-type') || 'application/octet-stream', 'Cache-Control': 'no-store' } });
+  } catch { return new Response('{"error":"No connection to the casino."}', { status: 502, headers: { 'Content-Type': 'application/json' } }); }
+}
+
 /** game://<id>/... serves the downloaded copy of that game. */
 function serve(request) {
   const url = new URL(request.url);
   let name = decodeURIComponent(url.pathname).replace(/^\/+/, '');
   if (!name || name.endsWith('/')) name += 'index.html';
   const found = library[url.hostname] && games.inside(gameFolder(url.hostname), name);
-  if (!found || !fs.existsSync(found) || !fs.statSync(found).isFile()) return new Response('Not found', { status: 404 });
+  const here = found && !url.pathname.startsWith('/api/') && fs.existsSync(found) && fs.statSync(found).isFile();
+  if (!here) return url.hostname === 'casino' && library.casino ? passOn(request, url) : new Response('Not found', { status: 404 });
   return new Response(fs.readFileSync(found), { headers: { 'Content-Type': TYPES[path.extname(found).toLowerCase()] || 'application/octet-stream' } });
 }
 
@@ -172,7 +266,7 @@ function accountFor(address) {
   let url;
   try { url = new URL(address); } catch { return null; }
   if (url.protocol === 'game:' ? url.hostname === 'jerusalem' : url.origin === new URL(BUILT_IN[0].url).origin) return { game: 'jerusalem', ...account };
-  if (url.origin === new URL(SERVER).origin) return { game: 'casino', ...account };
+  if (url.protocol === 'game:' ? url.hostname === 'casino' : url.origin === new URL(SERVER).origin) return { game: 'casino', ...account };
   return null;
 }
 
@@ -228,7 +322,6 @@ async function verify(id) {
 async function install(id) {
   const game = find(id);
   if (!game || busy.has(id) || windows.has(id) || running.has(id)) return {};
-  if (game.id === 'casino') return { error: 'The casino is shared with friends and only plays online.' };
   const progress = text => { busy.set(id, text); tell(); };
   const folder = gameFolder(id), fresh = folder + '.new';
   try {
@@ -293,16 +386,19 @@ async function play(id) {
     if (game.kind === 'program') {
       if (!library[id]) return { error: 'Install the game first.' };
       if (!running.has(id)) {
-        const stop = games.startProgram(library[id].game, gameFolder(id), () => { running.delete(id); refresh(); tell(); });
+        const stop = games.startProgram(library[id].game, gameFolder(id), () => { clock(); running.delete(id); refresh(); tell(); });
+        clock();
         running.set(id, stop);
       }
     } else {
+      if (game.needsNet && !online) return { error: `${game.name} is shared with friends, so it needs the internet.` };
       if (!library[id] && !online) return { error: 'This game is not downloaded, so it needs the internet.' };
       if (library[id] && online) await refreshCopy(game);
       if (!account || windows.has(id)) return {};
       const w = gameWindow(game);
+      clock();
       windows.set(id, w);
-      w.on('closed', () => { windows.delete(id); refresh(); tell(); });
+      w.on('closed', () => { clock(); windows.delete(id); refresh(); tell(); });
     }
   } catch (e) { return { error: e.message }; }
   refresh();
@@ -358,6 +454,15 @@ const actions = {
   signOut: () => { signOut(); return {}; },
   refresh: () => ask(),
   friend: ({ name }) => ask({ do: 'friend', name }),
+  search: ({ q }) => {
+    if (String(q || '').trim().length < 2) { found = null; return {}; }
+    return ask({ do: 'search', q });
+  },
+  openChat: ({ name }) => { chatWith = String(name); chat = null; return ask({ do: 'chat', name }); },
+  closeChat: () => { chatWith = ''; chat = null; return {}; },
+  send: ({ text }) => (chatWith ? ask({ do: 'send', name: chatWith, text }) : {}),
+  choosePicture: () => choosePicture(),
+  removePicture: () => ask({ do: 'picture', data: '' }),
   unfriend: ({ name }) => ask({ do: 'unfriend', name }),
   addGame: ({ game }) => ask({ do: 'add', game }),
   allowGame: ({ id }) => ask({ do: 'allow', id }),
@@ -400,11 +505,16 @@ else {
     account = read('account.json', null);
     library = read('library.json', {});
     catalog = account ? read('catalog.json', null) : null;
+    pictures = read('pictures.json', {});
+    pending = read('played.json', {});
     openLauncher();
     refresh();
     setInterval(refresh, 8000);
+    setInterval(clock, 5000);
+    setInterval(async () => { if (chatWith && win) { await ask({ do: 'chat', name: chatWith }); tell(); } }, 3000);
     checkUpdate();
     app.on('activate', () => { if (!win) openLauncher(); });
   });
+  app.on('before-quit', clock);
   app.on('window-all-closed', () => app.quit());
 }
