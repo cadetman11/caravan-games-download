@@ -1,0 +1,64 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { height: 100vh; overflow: hidden; font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; color: #ecdfc4; background: #17100b; }
+h1, .brand { font-family: Palatino, "Book Antiqua", Georgia, serif; letter-spacing: .05em; }
+h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: #a8905f; padding: 6px 4px 10px; }
+ul { list-style: none; }
+button { font: inherit; color: inherit; background: #3a2a1c; border: 1px solid #6b5432; border-radius: 4px; padding: 7px 14px; cursor: pointer; }
+button:hover:not(:disabled) { filter: brightness(1.25); }
+button:disabled { opacity: .45; cursor: default; }
+button.main { background: #8d2f24; border-color: #e2bd6c; color: #fff4da; }
+button.big { font-size: 20px; padding: 10px 56px; }
+input, textarea, select { font: inherit; width: 100%; color: #f6ead2; background: #120c08; border: 1px solid #6b5432; border-radius: 4px; padding: 8px 10px; }
+:focus-visible { outline: 2px solid #ffe2a0; outline-offset: 1px; }
+
+#door { height: 100vh; display: flex; align-items: center; justify-content: center; background: radial-gradient(ellipse at 50% 0, #6b3f24, #17100b 70%); }
+#signForm { width: 340px; display: flex; flex-direction: column; gap: 12px; text-align: center; }
+#signForm h1 { font-size: 34px; color: #fff4da; }
+#doorNote { min-height: 20px; color: #ffcf8a; }
+small { color: #a8977a; }
+
+#shell { height: 100vh; display: grid; grid-template: 52px 1fr / 250px 1fr 250px; }
+header { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; padding: 0 16px; background: #241911; border-bottom: 1px solid #4a3822; }
+.brand { font-size: 19px; color: #e2bd6c; }
+.grow { flex: 1; }
+#connection::before, #people i { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #6d6256; margin-right: 6px; }
+#connection.on::before, #people .on i { background: #8fcf6a; }
+nav, aside { overflow-y: auto; padding: 12px; background: #1e150e; display: flex; flex-direction: column; }
+nav { border-right: 1px solid #3b2c1b; }
+aside { border-left: 1px solid #3b2c1b; }
+#list { flex: 1; }
+#list button { display: flex; gap: 10px; align-items: center; width: 100%; text-align: left; background: none; border-color: transparent; padding: 6px; }
+#list button.chosen { background: #3a2a1c; border-color: #8a7040; }
+#list img { width: 52px; height: 34px; object-fit: cover; border-radius: 3px; }
+#list span, #people span { display: flex; flex-direction: column; min-width: 0; }
+#list b, #people b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
+
+main { overflow-y: auto; padding-bottom: 24px; }
+#hero { position: relative; height: 44vh; min-height: 220px; background: #2b1d12; }
+#hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#title { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 24px 14px; font-size: 34px; color: #fff4da; background: linear-gradient(transparent, rgba(10,6,3,.88)); }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+main > .bar { padding: 16px 24px; background: #241911; }
+#status { color: #cdb98f; }
+#version { color: #a8977a; font-size: 12px; }
+header button { padding: 4px 12px; }
+#blurb, #by, #note { padding: 0 24px; margin-top: 14px; max-width: 70ch; }
+#by { color: #a8977a; }
+#note { color: #ffcf8a; }
+#ownerBar { display: flex; gap: 10px; padding: 0 24px; margin-top: 16px; }
+
+#people { flex: 1; }
+#people li { display: flex; align-items: center; gap: 4px; padding: 6px 2px; }
+#people li span { flex: 1; }
+#people li.off b { color: #9a8c76; }
+#people li button { padding: 2px 8px; font-size: 12px; visibility: hidden; }
+#people li:hover button, #people li:focus-within button { visibility: visible; }
+#people .empty { color: #a8977a; }
+#friendForm { display: flex; gap: 6px; padding-top: 8px; }
+
+dialog { margin: auto; width: 440px; max-height: 90vh; overflow-y: auto; color: inherit; background: #241911; border: 2px solid #c9a45c; border-radius: 8px; padding: 20px; }
+dialog::backdrop { background: rgba(8,5,3,.7); }
+#addForm, #programFields { display: flex; flex-direction: column; gap: 10px; }
+label { display: flex; flex-direction: column; gap: 4px; }
+#addNote { color: #ffcf8a; }

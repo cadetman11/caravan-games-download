@@ -1,0 +1,19 @@
+{
+ "version": "2.2.0",
+ "files": {
+  "boot.js": "8414031fdbffd972d2ae7ab851cd0fc6b26e8f3ede2e283a111d0d9c9dfdb6d6",
+  "gamepreload.js": "9bc1f2b50dd78e471ed12e3f90b61e054eb2d95d8e58d7456628aadaa8b60db6",
+  "games.js": "deb57031cbb83beccc847cd13c930eed18ea501df741e59dd9b4850ec6e28e41",
+  "icon.png": "1b63bb29618aa389feebb912a834295bf449377d3fc62bc394da3a23921bdeb1",
+  "main.js": "f0344d4f1fc153a0fa11dee46af5f6bb685257f51a24e1f16b75e7c725e690f0",
+  "package.json": "64b46877bee22e41a9885e2972fe8fd99e8161b024b8872f40bcca1d1c5dac5b",
+  "preload.js": "b21046d02ae5bf9a8b61c936454dcc72ece4af6c45a65957971f5423cc97e8f0",
+  "updates.js": "3cc11d63e16ca56b37445bdbab10fe37b6179dd50c23612ed58d000816dca57f",
+  "ui/app.js": "4c406bf1e2b9524ce70d9b85636352212157ba7be5c73cfff73e271f09448b90",
+  "ui/index.html": "3e0709045362fb2da48c7879468bc9b771c1657b99c51ce8e284a99ecd3169b0",
+  "ui/style.css": "8bff5734ad14f20cc2bc762d0728b55679fa462898d25b92f6ad24efd89074e7",
+  "ui/art/casino.svg": "c74b6353bb73e8800ca26c5ed1576bad8ab786d4fe3019068c85438b923a9685",
+  "ui/art/jerusalem.svg": "e98c02f56d1dbac09f0c33d15c71e0713f2c2108f5fb141ddfd8a30f1ec87ca4",
+  "ui/art/other.svg": "7d1d5cb374c3966155ae16752ccde2d36a6fe8d68b136cfd7c4b75071f53e2ca"
+ }
+}

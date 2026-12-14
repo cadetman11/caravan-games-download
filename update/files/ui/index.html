@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https:; style-src 'self'; script-src 'self'">
+<title>Caravan Games</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section id="door" hidden>
+  <form id="signForm">
+    <h1>Caravan Games</h1>
+    <p>Sign in once here. Your games use the same account.</p>
+    <input id="name" maxlength="16" placeholder="Name" aria-label="Name" autocomplete="username" required>
+    <input id="password" type="password" maxlength="64" placeholder="Password" aria-label="Password" autocomplete="current-password">
+    <input id="fresh" type="password" maxlength="64" placeholder="New password, 8 or more" aria-label="New password" autocomplete="new-password" hidden>
+    <button class="main" id="signButton">Sign in</button>
+    <p id="doorNote" role="status"></p>
+    <small>New here? Pick a name and a password of 8 characters or more that you do not use anywhere else.</small>
+  </form>
+</section>
+
+<div id="shell" hidden>
+  <header>
+    <b class="brand">Caravan Games</b>
+    <span id="connection"></span>
+    <span class="grow"></span>
+    <span id="version"></span>
+    <button id="update">Check for updates</button>
+    <span id="me"></span>
+    <button id="signOut">Sign out</button>
+  </header>
+  <nav>
+    <h2>Library</h2>
+    <ul id="list"></ul>
+    <button id="addButton">Add a game</button>
+  </nav>
+  <main>
+    <div id="hero"><h1 id="title"></h1></div>
+    <div class="bar">
+      <button id="play" class="main big">Play</button>
+      <button id="stop">Stop game</button>
+      <button id="install">Download</button>
+      <button id="browse">Browse files</button>
+      <button id="verify">Verify files</button>
+      <button id="uninstall">Remove</button>
+      <span id="status"></span>
+    </div>
+    <p id="blurb"></p>
+    <p id="by"></p>
+    <div id="ownerBar" hidden>
+      <button id="allow" class="main">Allow for everyone</button>
+      <button id="drop">Delete from the list</button>
+    </div>
+    <p id="note" role="status"></p>
+  </main>
+  <aside>
+    <h2>Friends</h2>
+    <ul id="people"></ul>
+    <form id="friendForm"><input id="friendName" maxlength="16" placeholder="Add a friend by name" aria-label="Friend's name"><button>Add</button></form>
+  </aside>
+</div>
+
+<dialog id="adder">
+  <form id="addForm">
+    <h2>Add a game</h2>
+    <p id="addWho"></p>
+    <label>Name <input id="gName" maxlength="40" required></label>
+    <label>Description <textarea id="gBlurb" maxlength="300" rows="3"></textarea></label>
+    <label>Picture address (optional) <input id="gPicture" placeholder="https://"></label>
+    <label id="kindRow">Kind
+      <select id="gKind"><option value="web">Web game, plays in a window</option><option value="program">Computer game that installs from a zip</option></select>
+    </label>
+    <div id="webFields"><label>Game address <input id="gUrl" placeholder="https://"></label></div>
+    <div id="programFields" hidden>
+      <p>Fill in each kind of computer the game is made for.</p>
+      <label>Windows zip address <input id="winZip" placeholder="https://"></label>
+      <label>File in the zip that starts it <input id="winRun" placeholder="Game/game.exe"></label>
+      <label>Mac zip address <input id="macZip" placeholder="https://"></label>
+      <label>File in the zip that starts it <input id="macRun" placeholder="Game.app"></label>
+      <label>Linux zip address <input id="linuxZip" placeholder="https://"></label>
+      <label>File in the zip that starts it <input id="linuxRun" placeholder="Game/game.sh"></label>
+    </div>
+    <p id="addNote" role="status"></p>
+    <div class="bar"><button class="main" id="addSend">Add</button><button type="button" id="addCancel">Cancel</button></div>
+  </form>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
