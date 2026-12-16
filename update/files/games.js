@@ -68,7 +68,8 @@ async function copySite(fetch, address, folder, progress) {
         if (link) wanted.push(link);
         if (link && /stylesheet/i.test(rel)) sheets.add(link);
       }
-    for (const m of text.matchAll(/url\(\s*(["']?)([^"')]+)\1\s*\)/gi)) wanted.push(m[2]);
+    // a quoted address is taken whole, so url(...) written inside a data: picture is not mistaken for a file
+    for (const m of text.matchAll(/url\(\s*(?:"([^"]*)"|'([^']*)'|([^"'()\s]+))\s*\)/gi)) wanted.push(m[1] ?? m[2] ?? m[3]);
     for (const link of new Set(wanted)) {
       if (/^(data:|blob:|#|javascript:)/i.test(link)) continue;
       const url = new URL(link, from);

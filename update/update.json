@@ -1,12 +1,12 @@
 {
- "version": "2.3.0",
+ "version": "2.3.1",
  "files": {
   "boot.js": "8414031fdbffd972d2ae7ab851cd0fc6b26e8f3ede2e283a111d0d9c9dfdb6d6",
   "gamepreload.js": "9bc1f2b50dd78e471ed12e3f90b61e054eb2d95d8e58d7456628aadaa8b60db6",
-  "games.js": "9b9e4e81a6ed3da07496ec11d17f02aff4d2091e2610d53a991ca9499436e8f2",
+  "games.js": "c5b26c7d07c5d19240717ca1d0511c0f6585b3630fbeec16c6d2b4dc7b2718a2",
   "icon.png": "1b63bb29618aa389feebb912a834295bf449377d3fc62bc394da3a23921bdeb1",
   "main.js": "11b7b1c5645d051a889beb8126a830f5d2c20f6f60534dbd142345a5a6e24f4c",
-  "package.json": "a91662ce244fbb0bd21a95acf370640cee9a4f0aec991dc336984c4741e00aa5",
+  "package.json": "aa471e9cb768b7ef6067c83066df4a8f63e0c2d499778a6e014b9b49ee49e667",
   "preload.js": "b21046d02ae5bf9a8b61c936454dcc72ece4af6c45a65957971f5423cc97e8f0",
   "updates.js": "3cc11d63e16ca56b37445bdbab10fe37b6179dd50c23612ed58d000816dca57f",
   "ui/app.js": "271075ea272d9f324e8dc786cb9d1a7f4e87dcbd38cf6ed5d7ecceed0c663523",
