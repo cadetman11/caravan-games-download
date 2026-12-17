@@ -2,7 +2,7 @@
 (() => {
   const ua = navigator.userAgent;
   if (/iPhone|iPad|Android|Mobile/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) {
-    document.getElementById('getNote').textContent = 'The launcher is for computers. Open this page on one.';
+    document.getElementById('getNote').textContent = 'Oasis is for computers. Open this page on one.';
     return;
   }
   const os = /Windows/.test(ua) ? 'windows' : /Macintosh/.test(ua) ? 'mac' : /Linux/.test(ua) ? 'linux' : '';
