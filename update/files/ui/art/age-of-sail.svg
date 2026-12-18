@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A tall sailing ship on a golden sea at sunset">
+  <defs>
+    <linearGradient id="sSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#081322"/>
+      <stop offset=".3" stop-color="#15304f"/>
+      <stop offset=".56" stop-color="#6c4a52"/>
+      <stop offset=".74" stop-color="#d7804a"/>
+      <stop offset=".88" stop-color="#f5c56a"/>
+    </linearGradient>
+    <linearGradient id="sSea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c98246"/>
+      <stop offset=".18" stop-color="#8a5a3a"/>
+      <stop offset=".6" stop-color="#22395a"/>
+      <stop offset="1" stop-color="#0b1a2e"/>
+    </linearGradient>
+    <radialGradient id="sSun" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fff3cf" stop-opacity=".95"/>
+      <stop offset=".4" stop-color="#ffd27a" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#ffb347" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sSail" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff4d8"/>
+      <stop offset=".55" stop-color="#e8c78e"/>
+      <stop offset="1" stop-color="#b08450"/>
+    </linearGradient>
+    <linearGradient id="sHull" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5a3a24"/>
+      <stop offset="1" stop-color="#1e120b"/>
+    </linearGradient>
+    <linearGradient id="sReflect" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe7a6" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#ffe7a6" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#sSky)"/>
+  <g fill="#fff7dc" opacity=".7">
+    <circle cx="140" cy="60" r="1.4"/><circle cx="320" cy="100" r="1.1"/><circle cx="500" cy="48" r="1.5"/><circle cx="700" cy="92" r="1.2"/><circle cx="930" cy="42" r="1.4"/><circle cx="1140" cy="86" r="1.3"/>
+  </g>
+  <circle cx="360" cy="492" r="290" fill="url(#sSun)"/>
+  <circle cx="360" cy="492" r="70" fill="#ffe8ab"/>
+  <!-- soft clouds -->
+  <g fill="#2b2238" opacity=".5">
+    <ellipse cx="220" cy="230" rx="180" ry="18"/><ellipse cx="520" cy="180" rx="220" ry="16"/><ellipse cx="980" cy="250" rx="240" ry="20"/><ellipse cx="1120" cy="160" rx="150" ry="13"/>
+  </g>
+  <g fill="#f2a65a" opacity=".35">
+    <ellipse cx="300" cy="360" rx="260" ry="12"/><ellipse cx="860" cy="330" rx="300" ry="14"/><ellipse cx="1160" cy="400" rx="200" ry="10"/>
+  </g>
+  <!-- sea -->
+  <rect y="448" width="1280" height="272" fill="url(#sSea)"/>
+  <path d="M0 448 Q160 438 320 448 T640 448 T960 448 T1280 448 L1280 460 L0 460 Z" fill="#f5c56a" opacity=".35"/>
+  <!-- sun reflection -->
+  <g fill="url(#sReflect)" opacity=".75">
+    <rect x="250" y="452" width="220" height="10" rx="5"/><rect x="280" y="474" width="160" height="8" rx="4"/><rect x="300" y="496" width="120" height="7" rx="3"/><rect x="318" y="520" width="84" height="6" rx="3"/><rect x="332" y="548" width="56" height="5" rx="2"/><rect x="342" y="580" width="36" height="4" rx="2"/>
+  </g>
+  <!-- waves -->
+  <g stroke="#7a6a78" stroke-width="2" fill="none" opacity=".35">
+    <path d="M60 500 Q120 490 180 500 T300 500"/><path d="M640 512 Q700 502 760 512 T880 512"/><path d="M960 540 Q1020 530 1080 540 T1200 540"/><path d="M100 590 Q180 576 260 590 T420 590"/><path d="M720 610 Q800 596 880 610 T1040 610"/><path d="M380 660 Q470 646 560 660 T740 660"/>
+  </g>
+  <!-- ship -->
+  <g transform="translate(760 130)">
+    <!-- hull -->
+    <path d="M-10 330 Q20 372 60 380 L300 380 Q360 372 400 320 L370 320 Q340 352 290 356 L70 356 Q40 350 18 328 Z" fill="url(#sHull)"/>
+    <path d="M-10 330 L22 326 L40 352 L300 352 L372 316 L400 320 Q360 372 300 380 L60 380 Q20 372 -10 330 Z" fill="#2b1810" opacity=".7"/>
+    <rect x="50" y="318" width="300" height="14" rx="3" fill="#c9a45c"/>
+    <!-- stern castle -->
+    <path d="M300 320 L316 260 L392 260 L404 320 Z" fill="#4a2e1a"/>
+    <rect x="330" y="274" width="14" height="16" rx="2" fill="#ffd27a"/><rect x="356" y="274" width="14" height="16" rx="2" fill="#ffd27a"/>
+    <path d="M316 260 L354 242 L392 260 Z" fill="#2b1810"/>
+    <path d="M354 242 L354 222 L378 230 L354 238 Z" fill="#8d2f24"/>
+    <!-- masts -->
+    <rect x="150" y="40" width="8" height="300" fill="#3a2416"/>
+    <rect x="238" y="20" width="9" height="320" fill="#3a2416"/>
+    <rect x="332" y="60" width="8" height="270" fill="#3a2416"/>
+    <rect x="80" y="180" width="7" height="150" fill="#3a2416"/>
+    <!-- yards -->
+    <g stroke="#3a2416" stroke-width="6" stroke-linecap="round">
+      <line x1="86" y1="112" x2="222" y2="112"/><line x1="80" y1="176" x2="228" y2="176"/><line x1="76" y1="238" x2="230" y2="238"/>
+      <line x1="170" y1="86" x2="316" y2="86"/><line x1="168" y1="150" x2="320" y2="150"/><line x1="168" y1="214" x2="322" y2="214"/>
+      <line x1="266" y1="120" x2="392" y2="120"/><line x1="266" y1="182" x2="396" y2="182"/><line x1="266" y1="244" x2="398" y2="244"/>
+      <line x1="46" y1="210" x2="118" y2="210"/><line x1="44" y1="266" x2="122" y2="266"/>
+    </g>
+    <!-- sails (billowed) -->
+    <g fill="url(#sSail)" stroke="#8a6a40" stroke-width="1.5">
+      <path d="M90 114 Q150 138 218 114 L218 170 Q150 192 84 174 Z"/>
+      <path d="M84 178 Q150 202 224 178 L224 232 Q150 254 80 236 Z"/>
+      <path d="M80 240 Q150 262 226 240 L226 286 Q150 308 78 288 Z"/>
+      <path d="M174 88 Q240 114 312 88 L312 146 Q240 168 172 150 Z"/>
+      <path d="M172 152 Q240 178 316 152 L316 210 Q240 232 170 214 Z"/>
+      <path d="M170 216 Q240 240 318 216 L318 270 Q240 292 168 272 Z"/>
+      <path d="M270 122 Q330 144 388 122 L388 178 Q330 196 270 182 Z"/>
+      <path d="M270 184 Q330 206 392 184 L392 240 Q330 258 270 242 Z"/>
+      <path d="M50 212 Q82 226 114 212 L114 260 Q82 272 48 262 Z"/>
+      <path d="M48 268 Q82 280 118 268 L118 302 Q82 312 46 304 Z"/>
+    </g>
+    <!-- jibs -->
+    <path d="M80 184 L10 310 L78 300 Z" fill="url(#sSail)" opacity=".92" stroke="#8a6a40"/>
+    <path d="M80 240 L24 342 L80 322 Z" fill="url(#sSail)" opacity=".86" stroke="#8a6a40"/>
+    <!-- rigging -->
+    <g stroke="#1e120b" stroke-width="1.4" opacity=".65" fill="none">
+      <line x1="154" y1="44" x2="34" y2="322"/><line x1="242" y1="24" x2="130" y2="326"/><line x1="242" y1="24" x2="300" y2="316"/><line x1="242" y1="24" x2="392" y2="260"/>
+      <line x1="154" y1="44" x2="236" y2="20"/><line x1="242" y1="24" x2="332" y2="62"/><line x1="154" y1="44" x2="84" y2="184"/>
+    </g>
+    <!-- flags -->
+    <path d="M150 42 L150 26 L186 34 L150 42 Z" fill="#c9a45c"/>
+    <path d="M242 22 L242 4 L286 13 L242 22 Z" fill="#8d2f24"/>
+  </g>
+  <!-- birds -->
+  <g stroke="#1e120b" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8">
+    <path d="M560 180 Q574 166 588 180 Q602 166 616 180"/>
+    <path d="M630 230 Q640 220 650 230 Q660 220 670 230"/>
+    <path d="M1040 150 Q1052 138 1064 150 Q1076 138 1088 150"/>
+    <path d="M980 190 Q988 182 996 190 Q1004 182 1012 190"/>
+  </g>
+  <!-- foreground swell -->
+  <path d="M0 660 Q200 620 460 660 T900 656 T1280 640 L1280 720 L0 720 Z" fill="#081422" opacity=".75"/>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 140" role="img" aria-hidden="true">
+  <defs>
+    <linearGradient id="ed-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c1510"/><stop offset="1" stop-color="#120e0a"/></linearGradient>
+    <radialGradient id="ed-glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f5d992" stop-opacity=".5"/><stop offset="1" stop-color="#f5d992" stop-opacity="0"/></radialGradient>
+  </defs>
+  <circle cx="120" cy="58" r="40" fill="url(#ed-glow)"/>
+  <!-- trail dots -->
+  <path d="M40 112c14-2 22-6 30-12" fill="none" stroke="#523f29" stroke-width="2" stroke-dasharray="1 7" stroke-linecap="round"/>
+  <!-- cart -->
+  <path d="M92 82h72l-6 22H98z" fill="#2a2118" stroke="#b48d47" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M96 82c4-18 20-28 32-28s28 10 32 28" fill="#3a2418" stroke="#e2bd6c" stroke-width="1.8"/>
+  <path d="M112 82c1-12 7-20 16-20s15 8 16 20" fill="none" stroke="#b48d47" stroke-width="1.3"/>
+  <path d="M100 93h56" stroke="#523f29" stroke-width="1.4"/>
+  <circle cx="108" cy="108" r="9" fill="#17110c" stroke="#e2bd6c" stroke-width="2"/>
+  <circle cx="108" cy="108" r="2.4" fill="#e2bd6c"/>
+  <circle cx="148" cy="108" r="9" fill="#17110c" stroke="#e2bd6c" stroke-width="2"/>
+  <circle cx="148" cy="108" r="2.4" fill="#e2bd6c"/>
+  <!-- download arrow badge -->
+  <circle cx="176" cy="46" r="17" fill="#17110c" stroke="#e2bd6c" stroke-width="1.8"/>
+  <path d="M176 36v16m0 0l-6-6m6 6l6-6" fill="none" stroke="#f5d992" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M167 57h18" stroke="#f5d992" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- dunes -->
+  <path d="M8 116c40-8 72-2 104 4s70 4 120-6v20H8z" fill="#1a130d"/>
+  <path d="M8 126c50-6 96 2 134 0s60-4 90-2v12H8z" fill="#120d09"/>
+  <circle cx="42" cy="34" r="1.4" fill="#f5d992"/><circle cx="70" cy="22" r="1" fill="#e2bd6c"/><circle cx="208" cy="92" r="1.2" fill="#e2bd6c"/>
+</svg>

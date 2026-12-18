@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 140" role="img" aria-hidden="true">
+  <defs>
+    <linearGradient id="es-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c1510"/><stop offset="1" stop-color="#120e0a"/></linearGradient>
+    <radialGradient id="es-glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f5d992" stop-opacity=".45"/><stop offset="1" stop-color="#f5d992" stop-opacity="0"/></radialGradient>
+  </defs>
+  <circle cx="150" cy="44" r="36" fill="url(#es-glow)"/>
+  <!-- stars -->
+  <circle cx="60" cy="30" r="1.5" fill="#f5d992"/><circle cx="92" cy="20" r="1.1" fill="#e2bd6c"/><circle cx="196" cy="26" r="1.3" fill="#f5d992"/><circle cx="212" cy="58" r="1" fill="#b48d47"/><circle cx="40" cy="58" r="1" fill="#e2bd6c"/>
+  <!-- telescope -->
+  <g transform="rotate(-24 118 66)">
+    <rect x="70" y="58" width="86" height="16" rx="4" fill="#2a2118" stroke="#e2bd6c" stroke-width="1.8"/>
+    <rect x="150" y="54" width="22" height="24" rx="4" fill="#3a2418" stroke="#f5d992" stroke-width="1.8"/>
+    <rect x="58" y="61" width="16" height="10" rx="2.5" fill="#b8452f" stroke="#e2bd6c" stroke-width="1.4"/>
+    <path d="M96 58v16M118 58v16" stroke="#523f29" stroke-width="1.4"/>
+  </g>
+  <!-- tripod -->
+  <path d="M112 84l-22 34M112 84l20 34M112 84v34" stroke="#b48d47" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="112" cy="84" r="4" fill="#e2bd6c"/>
+  <!-- dunes -->
+  <path d="M8 116c40-8 72-2 104 4s70 4 120-6v20H8z" fill="#1a130d"/>
+  <path d="M8 126c50-6 96 2 134 0s60-4 90-2v12H8z" fill="#120d09"/>
+</svg>

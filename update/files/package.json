@@ -1,1 +1,1 @@
-{ "name": "caravan-games", "productName": "Caravan Games", "version": "2.3.1", "main": "boot.js" }
+{ "name": "oasis-by-caravan-games", "productName": "Oasis by Caravan Games", "version": "3.0.1", "description": "Oasis by Caravan Games: the launcher and free game store for Arabian Nights, Age of Sail and open-source games.", "author": "Caravan Games", "main": "boot.js" }

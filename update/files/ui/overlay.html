@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data: store:; style-src 'self'; script-src 'self'; connect-src 'self' https:; frame-src https:">
+<title>Oasis Overlay</title>
+<link rel="stylesheet" href="overlay.css">
+</head>
+<body>
+<header>
+  <b class="brand">Oasis <small>overlay</small></b>
+  <nav id="tabs" aria-label="Overlay panels">
+    <button data-tab="browser" class="on" type="button">Browser</button>
+    <button data-tab="achievements" type="button">Achievements</button>
+    <button data-tab="notes" type="button">Notepad</button>
+    <button data-tab="fps" type="button">FPS</button>
+    <button data-tab="friends" type="button">Friends</button>
+  </nav>
+  <span class="grow"></span>
+  <span id="safeBadge" class="badge">Safe mode</span>
+  <button id="hide" type="button">Hide (Ctrl+Shift+O)</button>
+</header>
+<main>
+  <section id="tab-browser" class="tab on">
+    <form id="urlForm">
+      <button type="button" id="webBack" title="Back" aria-label="Back">‹</button>
+      <button type="button" id="webForward" title="Forward" aria-label="Forward">›</button>
+      <button type="button" id="webReload" title="Reload" aria-label="Reload">⟳</button>
+      <input id="urlInput" placeholder="https://…" value="https://github.com/cadetman11/oasis" aria-label="Web address">
+      <button type="submit">Go</button>
+      <button type="button" id="urlOpen">Open in system browser</button>
+    </form>
+    <p id="webNote" class="small" role="status"></p>
+    <webview id="web" src="about:blank" partition="persist:oasis-overlay-browser"></webview>
+  </section>
+  <section id="tab-achievements" class="tab">
+    <h2>Achievement tracker</h2>
+    <p class="small">Unlocks from the games you play in Oasis. Play time comes from the launcher.</p>
+    <div id="achievements"></div>
+  </section>
+  <section id="tab-notes" class="tab">
+    <h2>Notepad</h2>
+    <textarea id="note" placeholder="Notes save by themselves…"></textarea>
+    <p id="noteState" class="small" role="status"></p>
+  </section>
+  <section id="tab-fps" class="tab">
+    <h2>Overlay frame rate</h2>
+    <div id="fpsBig">–</div>
+    <p class="small">This shows the frame rate of the overlay window itself. The overlay cannot read a game's frame rate without native code for each system.</p>
+    <div class="meter"><i id="fpsBar"></i></div>
+  </section>
+  <section id="tab-friends" class="tab">
+    <h2>Friends</h2>
+    <div class="friendwrap">
+      <ul id="friendList"></ul>
+      <div id="chatPane">
+        <div id="chatHead" class="small">Choose a friend to chat.</div>
+        <ul id="chatMsgs"></ul>
+        <p id="chatError" class="small" role="status"></p>
+        <form id="chatForm"><input id="chatInput" placeholder="Write a message…" autocomplete="off" aria-label="Message"><button type="submit">Send</button></form>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="overlay.js"></script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 1040" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Camel caravan on desert dunes at dusk">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#140e09"/>
+      <stop offset="0.38" stop-color="#2a1a11"/>
+      <stop offset="0.66" stop-color="#6b2f1d"/>
+      <stop offset="0.82" stop-color="#c96a35"/>
+      <stop offset="1" stop-color="#e8a24b"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffe2a0" stop-opacity="0.95"/>
+      <stop offset="0.35" stop-color="#f2b24a" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#f2b24a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sun" cx="0.5" cy="0.42" r="0.6">
+      <stop offset="0" stop-color="#fff0c4"/>
+      <stop offset="0.55" stop-color="#f6c66c"/>
+      <stop offset="1" stop-color="#e39847"/>
+    </radialGradient>
+    <linearGradient id="duneFar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6b3a22"/>
+      <stop offset="1" stop-color="#3d2316"/>
+    </linearGradient>
+    <linearGradient id="duneMid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a2116"/>
+      <stop offset="1" stop-color="#23150e"/>
+    </linearGradient>
+    <linearGradient id="duneNear" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1e130d"/>
+      <stop offset="1" stop-color="#0e0906"/>
+    </linearGradient>
+    <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#100b08" stop-opacity="0.72"/>
+      <stop offset="0.45" stop-color="#100b08" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#100b08" stop-opacity="0.86"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="760" height="1040" fill="url(#sky)"/>
+
+  <!-- stars -->
+  <g fill="#f6dfae">
+    <circle cx="96" cy="92" r="1.6" opacity=".7"/>
+    <circle cx="188" cy="58" r="1.1" opacity=".5"/>
+    <circle cx="300" cy="118" r="1.4" opacity=".6"/>
+    <circle cx="420" cy="70" r="1" opacity=".45"/>
+    <circle cx="548" cy="112" r="1.5" opacity=".65"/>
+    <circle cx="658" cy="66" r="1.2" opacity=".55"/>
+    <circle cx="706" cy="164" r="1.3" opacity=".5"/>
+    <circle cx="62" cy="206" r="1.2" opacity=".45"/>
+    <circle cx="246" cy="196" r="1" opacity=".4"/>
+    <circle cx="470" cy="188" r="1.3" opacity=".5"/>
+    <circle cx="132" cy="300" r="1" opacity=".35"/>
+    <circle cx="612" cy="280" r="1" opacity=".35"/>
+  </g>
+
+  <!-- sun -->
+  <circle cx="522" cy="586" r="250" fill="url(#sunGlow)"/>
+  <circle cx="522" cy="586" r="108" fill="url(#sun)"/>
+  <g fill="#8a3a22" opacity=".28">
+    <rect x="392" y="558" width="260" height="5" rx="2.5"/>
+    <rect x="404" y="590" width="236" height="6" rx="3"/>
+    <rect x="420" y="622" width="204" height="5" rx="2.5"/>
+  </g>
+
+  <!-- distant city on the horizon -->
+  <g fill="#2f1c13" opacity=".92">
+    <rect x="60" y="628" width="150" height="34"/>
+    <rect x="84" y="610" width="16" height="22"/>
+    <rect x="176" y="606" width="14" height="26"/>
+    <path d="M112 628 a26 26 0 0 1 52 0 z"/>
+    <rect x="136" y="580" width="4" height="14"/>
+    <path d="M214 632 a18 18 0 0 1 36 0 z"/>
+    <rect x="232" y="612" width="14" height="22"/>
+    <rect x="252" y="620" width="44" height="16"/>
+    <rect x="640" y="612" width="12" height="24"/>
+    <rect x="658" y="620" width="60" height="18"/>
+    <path d="M672 620 a16 16 0 0 1 32 0 z"/>
+    <rect x="762" y="600" width="42" height="60"/>
+    <rect x="640" y="588" width="10" height="28"/>
+  </g>
+
+  <!-- far dune -->
+  <path d="M0 664 C120 628 220 640 320 664 C450 694 560 644 660 640 C710 638 742 646 760 652 L760 1040 L0 1040 Z" fill="url(#duneFar)"/>
+  <!-- mid dune -->
+  <path d="M0 744 C140 700 260 704 390 742 C500 774 620 730 760 706 L760 1040 L0 1040 Z" fill="url(#duneMid)"/>
+  <!-- near dune -->
+  <path d="M0 862 C120 820 260 824 420 862 C560 896 660 892 760 866 L760 1040 L0 1040 Z" fill="url(#duneNear)"/>
+
+  <!-- palm silhouette, left -->
+  <g fill="#150e09">
+    <path d="M118 900 C122 842 126 800 138 760 L146 762 C136 802 133 846 130 900 Z"/>
+    <path d="M142 762 C112 738 88 738 68 752 C94 750 116 754 138 772 Z"/>
+    <path d="M142 760 C124 726 100 716 78 716 C104 726 122 744 136 768 Z"/>
+    <path d="M144 760 C158 730 184 720 208 724 C182 732 162 746 150 768 Z"/>
+    <path d="M146 764 C176 756 198 766 214 784 C190 774 168 770 148 776 Z"/>
+    <path d="M140 760 C156 742 172 738 188 738 C172 748 158 760 148 774 Z"/>
+    <circle cx="141" cy="764" r="9"/>
+    <circle cx="150" cy="770" r="5"/>
+  </g>
+
+  <!-- camel caravan on the ridge -->
+  <g fill="#120b07" stroke="#120b07" stroke-linecap="round" stroke-linejoin="round">
+    <!-- camel 1 (lead, right) -->
+    <g transform="translate(548 748) scale(1.5)">
+      <ellipse cx="0" cy="0" rx="25" ry="11" stroke="none"/>
+      <path d="M-13 -5 C-8 -22 8 -22 15 -5 Z" stroke="none"/>
+      <path d="M-20 1 C-33 3 -38 -10 -36 -28" fill="none" stroke-width="8"/>
+      <ellipse cx="-38" cy="-31" rx="8.5" ry="5.8" stroke="none" transform="rotate(-18 -38 -31)"/>
+      <path d="M-44 -33 l-4 -6 l2 7 Z" stroke="none"/>
+      <path d="M-16 8 l-3 19 l-2 19 M-7 10 l3 17 l-1 19 M8 10 l-3 18 l2 19 M17 7 l4 18 l-1 20" fill="none" stroke-width="4.4"/>
+      <path d="M23 0 q9 5 6 18" fill="none" stroke-width="3"/>
+    </g>
+    <!-- camel 2 (middle, with pack) -->
+    <g transform="translate(404 772) scale(1.15)">
+      <ellipse cx="0" cy="0" rx="25" ry="11" stroke="none"/>
+      <path d="M-13 -5 C-8 -22 8 -22 15 -5 Z" stroke="none"/>
+      <path d="M-20 1 C-33 3 -38 -10 -36 -28" fill="none" stroke-width="8"/>
+      <ellipse cx="-38" cy="-31" rx="8.5" ry="5.8" stroke="none" transform="rotate(-18 -38 -31)"/>
+      <path d="M-44 -33 l-4 -6 l2 7 Z" stroke="none"/>
+      <path d="M-16 8 l-3 19 l-2 19 M-7 10 l3 17 l-1 19 M8 10 l-3 18 l2 19 M17 7 l4 18 l-1 20" fill="none" stroke-width="4.4"/>
+      <path d="M23 0 q9 5 6 18" fill="none" stroke-width="3"/>
+      <path d="M-10 -19 q10 -12 20 0 l-2 14 q-8 4 -16 0 z" fill="#3a2517" stroke="none"/>
+      <path d="M-10 -16 l20 0" stroke="#b98f45" stroke-width="1.6"/>
+    </g>
+    <!-- camel 3 (small, far left) -->
+    <g transform="translate(292 790) scale(0.8)" opacity=".9">
+      <ellipse cx="0" cy="0" rx="25" ry="11" stroke="none"/>
+      <path d="M-13 -5 C-8 -22 8 -22 15 -5 Z" stroke="none"/>
+      <path d="M-20 1 C-33 3 -38 -10 -36 -28" fill="none" stroke-width="8"/>
+      <ellipse cx="-38" cy="-31" rx="8.5" ry="5.8" stroke="none" transform="rotate(-18 -38 -31)"/>
+      <path d="M-44 -33 l-4 -6 l2 7 Z" stroke="none"/>
+      <path d="M-16 8 l-3 19 l-2 19 M-7 10 l3 17 l-1 19 M8 10 l-3 18 l2 19 M17 7 l4 18 l-1 20" fill="none" stroke-width="4.4"/>
+      <path d="M23 0 q9 5 6 18" fill="none" stroke-width="3"/>
+    </g>
+  </g>
+
+  <!-- footprints trailing off left -->
+  <g fill="#0e0906" opacity=".7">
+    <ellipse cx="216" cy="852" rx="4" ry="1.6"/>
+    <ellipse cx="196" cy="862" rx="4" ry="1.6"/>
+    <ellipse cx="172" cy="870" rx="4.4" ry="1.7"/>
+    <ellipse cx="156" cy="886" rx="4" ry="1.6"/>
+    <ellipse cx="132" cy="894" rx="4.2" ry="1.7"/>
+  </g>
+
+  <!-- warm foreground lantern glow -->
+  <circle cx="640" cy="942" r="120" fill="url(#sunGlow)" opacity=".5"/>
+  <g transform="translate(640 906)">
+    <path d="M0 0 v10" stroke="#5a3d22" stroke-width="2"/>
+    <path d="M-9 10 h18 l4 8 v18 l-4 8 h-18 l-4 -8 v-18 z" fill="#1a110b" stroke="#e2bd6c" stroke-width="2"/>
+    <path d="M-5 18 h10 v16 h-10 z" fill="#f6c66c" opacity=".9"/>
+    <path d="M-12 2 h24" stroke="#e2bd6c" stroke-width="2"/>
+  </g>
+</svg>

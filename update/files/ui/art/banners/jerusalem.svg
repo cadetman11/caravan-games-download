@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" role="img" aria-label="The walls and golden dome of Jerusalem at sunset, with a camel caravan on the road">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b1626"/>
+      <stop offset=".32" stop-color="#1d3150"/>
+      <stop offset=".58" stop-color="#7a4a45"/>
+      <stop offset=".78" stop-color="#d98b4f"/>
+      <stop offset="1" stop-color="#f3c06a"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fff0c4" stop-opacity=".95"/>
+      <stop offset=".35" stop-color="#ffd27a" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#ffb347" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sand" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c8874a"/>
+      <stop offset=".5" stop-color="#8f5a33"/>
+      <stop offset="1" stop-color="#3a2418"/>
+    </linearGradient>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a06a3c"/>
+      <stop offset="1" stop-color="#4a2c1c"/>
+    </linearGradient>
+    <linearGradient id="dome" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe9a8"/>
+      <stop offset=".45" stop-color="#d9a94a"/>
+      <stop offset="1" stop-color="#7a5320"/>
+    </linearGradient>
+    <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f3c06a" stop-opacity="0"/>
+      <stop offset="1" stop-color="#f3c06a" stop-opacity=".28"/>
+    </linearGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="6"/></filter>
+  </defs>
+  <rect width="1280" height="720" fill="url(#sky)"/>
+  <g fill="#fff7dc" opacity=".7">
+    <circle cx="120" cy="70" r="1.6"/><circle cx="260" cy="42" r="1.2"/><circle cx="410" cy="96" r="1.4"/><circle cx="560" cy="50" r="1.1"/>
+    <circle cx="720" cy="84" r="1.3"/><circle cx="900" cy="36" r="1.5"/><circle cx="1060" cy="76" r="1.2"/><circle cx="1190" cy="40" r="1.4"/>
+  </g>
+  <circle cx="860" cy="470" r="260" fill="url(#sunGlow)"/>
+  <circle cx="860" cy="470" r="58" fill="#ffe7a6" opacity=".95"/>
+  <g opacity=".55" fill="#3b2434">
+    <path d="M0 380 Q120 300 240 350 T470 340 L470 470 L0 470 Z"/>
+    <path d="M700 390 Q860 300 1010 350 T1280 320 L1280 470 L700 470 Z"/>
+  </g>
+  <rect y="430" width="1280" height="120" fill="url(#mist)"/>
+
+  <!-- city walls and towers -->
+  <g>
+    <rect x="150" y="420" width="780" height="150" fill="url(#wall)"/>
+    <g fill="#5a3520">
+      <rect x="150" y="404" width="30" height="20"/><rect x="200" y="404" width="30" height="20"/><rect x="250" y="404" width="30" height="20"/>
+      <rect x="300" y="404" width="30" height="20"/><rect x="350" y="404" width="30" height="20"/><rect x="400" y="404" width="30" height="20"/>
+      <rect x="450" y="404" width="30" height="20"/><rect x="500" y="404" width="30" height="20"/><rect x="550" y="404" width="30" height="20"/>
+      <rect x="600" y="404" width="30" height="20"/><rect x="650" y="404" width="30" height="20"/><rect x="700" y="404" width="30" height="20"/>
+      <rect x="750" y="404" width="30" height="20"/><rect x="800" y="404" width="30" height="20"/><rect x="850" y="404" width="30" height="20"/><rect x="900" y="404" width="30" height="20"/>
+    </g>
+    <!-- towers -->
+    <g fill="#6d4327">
+      <rect x="140" y="372" width="56" height="200"/><rect x="136" y="360" width="14" height="18"/><rect x="162" y="360" width="14" height="18"/><rect x="188" y="360" width="14" height="18"/>
+      <rect x="590" y="362" width="60" height="210"/><rect x="586" y="350" width="14" height="18"/><rect x="612" y="350" width="14" height="18"/><rect x="638" y="350" width="14" height="18"/>
+      <rect x="872" y="380" width="60" height="192"/><rect x="868" y="368" width="14" height="18"/><rect x="894" y="368" width="14" height="18"/><rect x="920" y="368" width="14" height="18"/>
+    </g>
+    <!-- gate -->
+    <path d="M470 570 L470 486 Q500 448 530 486 L530 570 Z" fill="#2a1810"/>
+    <path d="M478 570 L478 492 Q500 462 522 492 L522 570 Z" fill="#3d2416"/>
+    <!-- windows -->
+    <g fill="#2a1810" opacity=".8">
+      <rect x="360" y="458" width="14" height="24" rx="7"/><rect x="392" y="458" width="14" height="24" rx="7"/><rect x="676" y="452" width="14" height="24" rx="7"/><rect x="708" y="452" width="14" height="24" rx="7"/>
+    </g>
+  </g>
+  <!-- dome of the rock -->
+  <g>
+    <rect x="690" y="330" width="132" height="74" fill="#8a5a30"/>
+    <rect x="680" y="320" width="152" height="14" fill="#6d4327"/>
+    <path d="M700 320 Q756 232 812 320 Z" fill="url(#dome)"/>
+    <path d="M756 252 Q742 286 730 320" stroke="#fff0c0" stroke-width="3" fill="none" opacity=".6"/>
+    <rect x="752" y="262" width="8" height="58" fill="#a97a35" opacity=".5"/>
+    <path d="M756 252 L748 264 L756 258 L764 264 Z" fill="#e9c271"/>
+    <circle cx="756" cy="240" r="7" fill="#ffe7a6"/>
+    <rect x="750" y="264" width="12" height="12" fill="none" stroke="#e9c271" stroke-width="2"/>
+    <!-- arcade -->
+    <g fill="#3a2114" opacity=".75">
+      <rect x="704" y="356" width="12" height="30" rx="6"/><rect x="726" y="356" width="12" height="30" rx="6"/><rect x="748" y="356" width="12" height="30" rx="6"/><rect x="770" y="356" width="12" height="30" rx="6"/><rect x="792" y="356" width="12" height="30" rx="6"/>
+    </g>
+  </g>
+  <!-- small houses and cypress trees -->
+  <g fill="#4a2c1c">
+    <rect x="240" y="470" width="46" height="36"/><rect x="300" y="482" width="56" height="30"/><rect x="610" y="474" width="42" height="34"/><rect x="940" y="486" width="52" height="30"/>
+  </g>
+  <g fill="#2f2a1c">
+    <path d="M934 504 Q930 452 946 420 Q962 452 958 504 Z"/>
+    <path d="M180 470 Q176 424 190 398 Q204 424 200 470 Z"/>
+    <path d="M1000 500 Q996 462 1008 440 Q1020 462 1016 500 Z"/>
+  </g>
+  <!-- foreground dunes -->
+  <path d="M0 560 Q200 510 420 566 T860 564 T1280 548 L1280 720 L0 720 Z" fill="url(#sand)"/>
+  <path d="M0 640 Q260 590 520 640 T1040 636 T1280 620 L1280 720 L0 720 Z" fill="#2c1a10" opacity=".85"/>
+  <!-- camel caravan -->
+  <g fill="#1e120b">
+    <!-- camel 1 -->
+    <g transform="translate(540 628)">
+      <ellipse cx="58" cy="8" rx="34" ry="14"/><path d="M50 -4 Q58 -28 70 -8 Z"/><path d="M78 0 Q102 -18 108 -46 Q112 -60 120 -54 Q114 -40 114 -16 Q110 8 86 16 Z"/>
+      <path d="M104 -50 Q112 -62 124 -52 L118 -44 Z"/>
+      <rect x="34" y="12" width="6" height="40"/><rect x="46" y="10" width="6" height="42"/><rect x="76" y="10" width="6" height="40"/><rect x="86" y="12" width="6" height="38"/>
+      <path d="M28 6 Q16 4 18 20" stroke="#1e120b" stroke-width="4" fill="none"/>
+    </g>
+    <!-- rider -->
+    <g transform="translate(568 598)">
+      <circle cx="40" cy="-6" r="9"/><path d="M28 -14 Q40 -32 54 -14 L58 0 L26 0 Z"/><rect x="30" y="22" width="5" height="36"/><rect x="44" y="22" width="5" height="36"/><rect x="38" y="22" width="4" height="40"/>
+      <path d="M26 -8 L60 -8 L54 -2 L24 -2 Z" fill="#c9a45c"/>
+    </g>
+    <!-- camel 2 -->
+    <g transform="translate(720 640) scale(.9)" opacity=".92">
+      <ellipse cx="58" cy="8" rx="34" ry="14"/><path d="M50 -4 Q58 -28 70 -8 Z"/><path d="M78 0 Q102 -18 108 -46 Q112 -60 120 -54 Q114 -40 114 -16 Q110 8 86 16 Z"/>
+      <path d="M104 -50 Q112 -62 124 -52 L118 -44 Z"/>
+      <rect x="34" y="12" width="6" height="40"/><rect x="46" y="10" width="6" height="42"/><rect x="76" y="10" width="6" height="40"/><rect x="86" y="12" width="6" height="38"/>
+      <rect x="48" y="-8" width="22" height="18" rx="3" fill="#7a3a24"/>
+    </g>
+    <!-- walking traveller -->
+    <g transform="translate(640 646)">
+      <circle cx="18" cy="-34" r="7"/><path d="M10 -42 Q18 -52 26 -42 Z" fill="#c9a45c"/>
+      <path d="M8 -26 L28 -26 L32 2 L22 2 L18 -12 L14 2 L4 2 Z"/>
+      <path d="M30 -24 L58 -34" stroke="#1e120b" stroke-width="3"/>
+      <path d="M58 -34 Q64 -40 62 -30" stroke="#1e120b" stroke-width="2" fill="none"/>
+    </g>
+  </g>
+  <!-- warm light haze over the road -->
+  <rect y="560" width="1280" height="160" fill="url(#sand)" opacity=".18"/>
+  <ellipse cx="880" cy="560" rx="280" ry="26" fill="#ffd27a" opacity=".18" filter="url(#soft)"/>
+</svg>

@@ -1,13 +1,21 @@
 'use strict';
-/* Starts the newest launcher on this computer: an update saved by updates.js if there is a working
-   one, otherwise the files the launcher was installed with. */
+/* Starts the newest Oasis launcher on this computer: an update saved by updates.js if there is a working
+   one, otherwise the files the launcher was installed with. Copies old Caravan Games data once. */
 const path = require('path');
 const { app } = require('electron');
 const updates = require('./updates');
+const config = require('./config');
 
-if (process.env.CARAVAN_DATA) app.setPath('userData', process.env.CARAVAN_DATA);
+const NAME = config.NAME;
+if (config.DATA_ENV) app.setPath('userData', config.DATA_ENV);
+else app.setName(NAME);
+
 if (!app.requestSingleInstanceLock()) app.quit();
 else {
+  try { config.migrate(app); } catch { /* data migration is best effort */ }
+  if (app.isPackaged || !/electron/i.test(process.execPath)) {
+    try { app.setAppUserModelId('games.caravan.oasis'); } catch { /* not on Windows */ }
+  }
   const newer = updates.saved(require('./package.json').version, app.getPath('userData'));
   try {
     require(newer ? path.join(newer, 'main.js') : './main');

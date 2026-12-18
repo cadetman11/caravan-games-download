@@ -2,109 +2,194 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data:; style-src 'self'; script-src 'self'">
-<title>Caravan Games</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' store: data: https:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' store: https: http://127.0.0.1:*; frame-src 'none'">
+<title>Oasis by Caravan Games</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
+<svg class="defs" aria-hidden="true" focusable="false"><defs>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 20.5h18M5.5 20.5V11c0-4 2.9-7 6.5-7s6.5 3 6.5 7v9.5M12 4V1.8M9.5 20.5v-5.2a2.5 2.5 0 0 1 5 0v5.2"/></symbol>
+  <symbol id="i-store" viewBox="0 0 24 24"><path d="M4 9l1.6-4.2h12.8L20 9M4 9c0 1.7 1.3 3 2.9 3s2.9-1.3 2.9-3c0 1.7 1.3 3 2.9 3s2.9-1.3 2.9-3c0 1.7 1.3 3 2.9 3S20 10.7 20 9M5.6 12v8.2h12.8V12M10 20.2v-4.8h4v4.8"/></symbol>
+  <symbol id="i-library" viewBox="0 0 24 24"><path d="M4 4.2h3.2v15.6H4zM9.2 4.2h3.2v15.6H9.2zM14.6 5.2l3.1-.8 3.6 14.8-3.1.8zM3 20.2h18"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3.2v10.6m0 0l-4.4-4.4M12 13.8l4.4-4.4M4 17.4c2.6 1.6 5.4 2.2 8 2.2s5.4-.6 8-2.2"/></symbol>
+  <symbol id="i-friends" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.3"/><path d="M2.8 19.8c0-3.4 2.8-6.2 6.2-6.2s6.2 2.8 6.2 6.2"/><circle cx="17.2" cy="9.4" r="2.5"/><path d="M16 19.8c.2-2.7 1.9-4.7 4.3-4.7.5 0 1 .1 1.4.2"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5c0-4.1 3.4-7.5 7.5-7.5s7.5 3.4 7.5 7.5"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.1"/><path d="M12 2.6v2.8M12 18.6v2.8M4.3 4.3l2 2M17.7 17.7l2 2M2.6 12h2.8M18.6 12h2.8M4.3 19.7l2-2M17.7 6.3l2-2M9.2 3.3l.7 2.6M14.1 18.1l.7 2.6M3.3 9.2l2.6.7M18.1 14.1l2.6.7M3.3 14.8l2.6-.7M18.1 9.9l2.6-.7M9.2 20.7l.7-2.6M14.1 5.9l.7-2.6"/></symbol>
+  <symbol id="i-tv" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="12.5" rx="2"/><path d="M8 21h8M12 17.5V21"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7.5 4.2v15.6L20 12z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4.2-4.2M12 15l4.2-4.2M5 20h14"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V9m0 0l-4.2 4.2M12 9l4.2 4.2M5 4h14"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3M12 15v2"/></symbol>
+  <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8.5V4h4.5M20 8.5V4h-4.5M4 15.5V20h4.5M20 15.5V20h-4.5M7 12h10"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.4"/><path d="M15.6 15.6l4.6 4.6"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5.2a4 4 0 0 1-8 0zM8 5.2H5v1.6a3 3 0 0 0 3 3M16 5.2h3v1.6a3 3 0 0 1-3 3M12 13.2v3.6M8.5 20.2h7M10 16.8h4v3.4h-4z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.6l4.5 4.5L19 7.2"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5.5v13M15 5.5v13"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4.2v4.2h-4.2"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.4V12l3.1 2"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5.5h16v10.2H9.4L4 19.8z"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 5h5v5M19 5l-8 8M11 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 11v5.2M12 7.8v.2"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.4"/><rect x="13" y="4" width="7" height="7" rx="1.4"/><rect x="4" y="13" width="7" height="7" rx="1.4"/><rect x="13" y="13" width="7" height="7" rx="1.4"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></symbol>
+  <symbol id="i-drive" viewBox="0 0 24 24"><rect x="3.5" y="12.5" width="17" height="7.5" rx="2"/><path d="M5.6 12.5l2.3-7h8.2l2.3 7M7.6 16.4h.2M11 16.4h.2"/></symbol>
+  <symbol id="i-update" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.6v4.2h-4.2M12 15.8V8.6m0 0l-2.8 2.8M12 8.6l2.8 2.8"/></symbol>
+</defs></svg>
+
 <section id="door" hidden>
-  <form id="signForm">
-    <h1>Caravan Games</h1>
-    <p>Sign in once here. Your games use the same account.</p>
-    <input id="name" maxlength="16" placeholder="Name" aria-label="Name" autocomplete="username" required>
-    <input id="password" type="password" maxlength="64" placeholder="Password" aria-label="Password" autocomplete="current-password">
-    <input id="fresh" type="password" maxlength="64" placeholder="New password, 8 or more" aria-label="New password" autocomplete="new-password" hidden>
-    <button class="main" id="signButton">Sign in</button>
-    <p id="doorNote" role="status"></p>
-    <small>New here? Pick a name and a password of 8 characters or more that you do not use anywhere else.</small>
+  <form id="signForm" class="door-card">
+    <div class="door-brand">
+      <img class="door-art" src="art/door-scene.svg" alt="">
+      <img class="door-logo" src="art/caravan-logo.png" alt="">
+      <p class="studio" data-i18n="app.studio">CARAVAN GAMES</p>
+      <h1 data-i18n="app.name">Oasis by Caravan Games</h1>
+      <p class="tag" data-i18n="sign.tagline">Your games, your friends and a store of free games. One sign-in.</p>
+    </div>
+    <div class="door-form">
+      <p class="studio door-kicker" data-i18n="sign.in">Sign in</p>
+      <label class="field"><span data-i18n="sign.name">Name</span><input id="name" maxlength="16" autocomplete="username" required></label>
+      <label class="field"><span data-i18n="sign.password">Password</span><input id="password" type="password" maxlength="64" autocomplete="current-password"></label>
+      <label class="field" id="freshRow" hidden><span data-i18n="sign.newPassword">New password, 8 or more</span><input id="fresh" type="password" maxlength="64" autocomplete="new-password"></label>
+      <button class="main big" id="signButton" data-i18n="sign.in">Sign in</button>
+      <button type="button" id="bioSignIn" class="ghost" hidden></button>
+      <p id="doorNote" role="status"></p>
+      <p class="small" data-i18n="sign.hint">New here? Pick a name and a password of 8 characters or more that you do not use anywhere else.</p>
+      <label class="inline"><span data-i18n="settings.language">Language</span><select id="doorLang"></select></label>
+      <button type="button" id="doorServer" class="link small" data-i18n="sign.serverSettings">Server settings</button>
+      <span class="small note" data-i18n="sign.website">Use the same name and password on the website and in the phone app.</span>
+    </div>
   </form>
 </section>
 
 <div id="shell" hidden>
-  <header>
-    <b class="brand">Caravan Games</b>
-    <span id="connection"></span>
-    <span class="grow"></span>
-    <span id="version"></span>
-    <button id="update">Check for updates</button>
-    <button id="me" title="Your profile"></button>
-    <button id="signOut">Sign out</button>
-  </header>
-  <nav>
-    <h2>Library</h2>
-    <ul id="list"></ul>
-    <button id="addButton">Add a game</button>
-  </nav>
-  <main>
-    <div id="hero"><h1 id="title"></h1></div>
-    <div class="bar">
-      <button id="play" class="main big">Play</button>
-      <button id="stop">Stop game</button>
-      <button id="install">Download</button>
-      <button id="browse">Browse files</button>
-      <button id="verify">Verify files</button>
-      <button id="uninstall">Remove</button>
-      <span id="status"></span>
+  <aside id="side">
+    <div class="brandrow">
+      <img src="art/caravan-logo.png" alt="">
+      <div><b>Oasis</b><small data-i18n="app.by">by Caravan Games</small></div>
     </div>
-    <p id="blurb"></p>
-    <p id="by"></p>
-    <div id="ownerBar" hidden>
-      <button id="allow" class="main">Allow for everyone</button>
-      <button id="drop">Delete from the list</button>
+    <button id="quickSearch" class="quickbtn focusable" type="button">
+      <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"></use></svg></span>
+      <span data-i18n="search.quick">Search games</span>
+      <kbd id="quickKbd">Ctrl K</kbd>
+    </button>
+    <nav id="nav" aria-label="Main"></nav>
+    <div class="sidefoot">
+      <div id="connection" role="status"></div>
+      <div id="version"></div>
+      <button id="me" class="profilechip focusable" type="button"></button>
     </div>
-    <p id="note" role="status"></p>
-  </main>
-  <aside>
-    <h2>Friends</h2>
-    <form id="friendForm"><input id="friendName" maxlength="16" placeholder="Search for people" aria-label="Search for people" autocomplete="off"></form>
-    <div id="results" hidden><h2>Search results</h2><ul id="found"></ul></div>
-    <ul id="people"></ul>
   </aside>
+  <div id="main">
+    <div id="view" tabindex="-1"></div>
+    <div id="note" role="status" aria-live="polite"></div>
+  </div>
 </div>
 
-<dialog id="adder">
-  <form id="addForm">
-    <h2>Add a game</h2>
-    <p id="addWho"></p>
-    <label>Name <input id="gName" maxlength="40" required></label>
-    <label>Description <textarea id="gBlurb" maxlength="300" rows="3"></textarea></label>
-    <label>Picture address (optional) <input id="gPicture" placeholder="https://"></label>
-    <label id="kindRow">Kind
-      <select id="gKind"><option value="web">Web game, plays in a window</option><option value="program">Computer game that installs from a zip</option></select>
-    </label>
-    <div id="webFields"><label>Game address <input id="gUrl" placeholder="https://"></label></div>
-    <div id="programFields" hidden>
-      <p>Fill in each kind of computer the game is made for.</p>
-      <label>Windows zip address <input id="winZip" placeholder="https://"></label>
-      <label>File in the zip that starts it <input id="winRun" placeholder="Game/game.exe"></label>
-      <label>Mac zip address <input id="macZip" placeholder="https://"></label>
-      <label>File in the zip that starts it <input id="macRun" placeholder="Game.app"></label>
-      <label>Linux zip address <input id="linuxZip" placeholder="https://"></label>
-      <label>File in the zip that starts it <input id="linuxRun" placeholder="Game/game.sh"></label>
+<dialog id="welcome" class="dlg welcome">
+  <div class="welcome-head">
+    <p class="studio" data-i18n="app.studio">CARAVAN GAMES</p>
+    <h2 data-i18n="welcome.title">Welcome to Oasis</h2>
+    <p class="small" id="welcomeStepLabel"></p>
+  </div>
+  <div class="wstep" data-step="1">
+    <h3 data-i18n="welcome.langTitle">Choose your language</h3>
+    <p class="muted" data-i18n="welcome.langHint">You can change it later in Settings.</p>
+    <label class="field"><span data-i18n="settings.language">Language</span><select id="welcomeLang"></select></label>
+  </div>
+  <div class="wstep" data-step="2" hidden>
+    <h3 data-i18n="welcome.accountTitle">Sign in or continue offline</h3>
+    <p class="muted" data-i18n="welcome.accountHint">Sign in to sync your profile, friends and play time. Or use Oasis without an account.</p>
+    <div class="row">
+      <button type="button" class="main big" id="welcomeSignIn" data-i18n="sign.in">Sign in</button>
+      <button type="button" class="big" id="welcomeOffline" data-i18n="welcome.offline">Continue offline</button>
     </div>
-    <p id="addNote" role="status"></p>
-    <div class="bar"><button class="main" id="addSend">Add</button><button type="button" id="addCancel">Cancel</button></div>
+    <p class="small" data-i18n="welcome.offlineHint">Browse the store, scan this computer and play games already on it. Sign in later in Settings.</p>
+  </div>
+  <div class="wstep" data-step="3" hidden>
+    <h3 data-i18n="welcome.scanTitle">Find games on this computer</h3>
+    <p class="muted" data-i18n="welcome.scanHint">Oasis looks for games from Steam, GOG, itch.io and standalone apps.</p>
+    <div class="row">
+      <button type="button" class="main" id="welcomeScan" data-i18n="library.scan">Scan this computer</button>
+      <span id="welcomeScanNote" class="small" role="status"></span>
+    </div>
+  </div>
+  <div class="wstep" data-step="4" hidden>
+    <h3 data-i18n="welcome.doneTitle">You are ready</h3>
+    <p class="muted" data-i18n="welcome.doneHint">Your games, the store and your friends are in the sidebar.</p>
+  </div>
+  <div class="row end welcome-actions">
+    <button type="button" id="welcomeSkip" data-i18n="welcome.skip">Skip</button>
+    <span class="grow"></span>
+    <button type="button" id="welcomeBack" data-i18n="common.back">Back</button>
+    <button type="button" class="main" id="welcomeNext" data-i18n="welcome.next">Next</button>
+    <button type="button" class="main" id="welcomeStart" data-i18n="welcome.start" hidden>Start using Oasis</button>
+  </div>
+</dialog>
+
+<dialog id="chat" class="dlg">
+  <div class="dlghead"><span id="chatFace"></span><b id="chatName"></b><span class="grow"></span><button type="button" id="chatClose" data-i18n="common.close">Close</button></div>
+  <ul id="messages"></ul>
+  <p id="chatNote" role="status"></p>
+  <form id="chatForm" class="row"><input id="chatText" maxlength="500" autocomplete="off" data-i18n-placeholder="friends.message"><button class="main" data-i18n="friends.send">Send</button></form>
+</dialog>
+
+<dialog id="prompt" class="dlg small">
+  <form method="dialog" id="promptForm">
+    <h2 id="promptTitle"></h2>
+    <p id="promptText" class="muted"></p>
+    <input id="promptInput" maxlength="400" autocomplete="off">
+    <div class="row end"><button type="button" id="promptCancel" data-i18n="common.cancel">Cancel</button><button class="main" id="promptOk" data-i18n="common.ok">OK</button></div>
   </form>
 </dialog>
 
-<dialog id="profile">
-  <h2>Your profile</h2>
-  <div class="you"><span id="myFace"></span><b id="myName"></b></div>
-  <div class="bar"><button class="main" id="choosePicture">Choose picture</button><button id="removePicture">Remove picture</button></div>
-  <h2>Hours played</h2>
-  <ul id="hours"></ul>
-  <p id="profileNote" role="status"></p>
-  <div class="bar"><button id="profileClose">Close</button></div>
+<dialog id="logDialog" class="dlg wide">
+  <div class="dlghead"><b id="logTitle"></b><span class="grow"></span><button type="button" id="logCopy" data-i18n="crash.copy">Copy log</button><button type="button" id="logClose" data-i18n="common.close">Close</button></div>
+  <pre id="logText"></pre>
 </dialog>
 
-<dialog id="chat">
-  <div class="you"><span id="chatFace"></span><b id="chatName"></b><span class="grow"></span><button id="chatClose">Close</button></div>
-  <ul id="messages"></ul>
-  <p id="chatNote" role="status"></p>
-  <form id="chatForm"><input id="chatText" maxlength="500" placeholder="Write a message" aria-label="Message" autocomplete="off"><button class="main">Send</button></form>
+<dialog id="serverDialog" class="dlg">
+  <h2 data-i18n="settings.secConnection">Connection</h2>
+  <div id="serverDialogBody"></div>
+  <div class="row end"><button type="button" id="serverDialogClose" class="main" data-i18n="common.close">Close</button></div>
 </dialog>
 
+<dialog id="whatsNew" class="dlg">
+  <h2 id="whatsTitle" data-i18n="whats.title">What's new</h2>
+  <div id="whatsBody"></div>
+  <div class="row end"><button class="main" id="whatsClose" data-i18n="common.continue">Continue</button></div>
+</dialog>
+
+<dialog id="shotDialog" class="dlg shotdlg">
+  <img id="shotImg" alt="">
+  <div class="row end"><button type="button" id="shotClose" data-i18n="common.close">Close</button></div>
+</dialog>
+
+<dialog id="smartDialog" class="dlg small">
+  <form method="dialog" id="smartForm">
+    <h2 data-i18n="library.newSmart">New smart collection</h2>
+    <label class="field"><span data-i18n="library.smartName">Name</span><input id="smartName" maxlength="30" required></label>
+    <label class="field"><span data-i18n="library.smartRule">Rule</span>
+      <select id="smartRule">
+        <option value="tag" data-i18n="library.ruleTag">Has tag</option>
+        <option value="installed" data-i18n="library.ruleInstalled">Installed on this computer</option>
+        <option value="controller" data-i18n="library.ruleController">Has controller support</option>
+        <option value="deck" data-i18n="library.ruleDeck">Steam Deck / handheld ready</option>
+        <option value="playtime" data-i18n="library.rulePlaytime">Play time of at least (minutes)</option>
+        <option value="source" data-i18n="library.ruleSource">Comes from (steam, epic, gog, itch, oasis)</option>
+      </select>
+    </label>
+    <label class="field"><span data-i18n="library.smartValue">Value</span><input id="smartValue" maxlength="40"></label>
+    <div class="row end"><button type="button" id="smartCancel" data-i18n="common.cancel">Cancel</button><button class="main" data-i18n="common.save">Save</button></div>
+  </form>
+</dialog>
+
+<script src="collections.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

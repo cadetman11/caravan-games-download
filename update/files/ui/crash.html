@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'">
+<title>Oasis hit a problem</title>
+<link rel="stylesheet" href="crash.css">
+</head>
+<body>
+<main>
+  <h1>Oasis hit a problem</h1>
+  <p id="crashMessage">Something went wrong.</p>
+  <p class="hint">Your games and downloads are safe. Copy the log and send it to Caravan Games.</p>
+  <pre id="crashLog" aria-label="Error log"></pre>
+  <div class="row">
+    <button id="copy" class="main">Copy log</button>
+    <button id="close">Close</button>
+  </div>
+  <p id="copied" role="status"></p>
+</main>
+<script src="crash.js"></script>
+</body>
+</html>

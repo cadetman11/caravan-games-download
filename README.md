@@ -1,6 +1,6 @@
 # Oasis by Caravan Games (old download page)
 
-Oasis is the free game launcher and store from Caravan Games: Road to Jerusalem, Age of Sail (in development) and 20 free open-source games. Sign in with your Oasis name and password, download games to play offline, and see which friends are on.
+Oasis is the free game launcher and store from Caravan Games: Arabian Nights, Age of Sail (in development) and 20 free open-source games. Sign in with your Oasis name and password, download games to play offline, and see which friends are on.
 
 This repository keeps the old download page (`site/`) and the launcher update files (`update/`) that older Caravan Games launchers still read. The new project is [cadetman11/oasis](https://github.com/cadetman11/oasis).
 

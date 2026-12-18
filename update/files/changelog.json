@@ -1,0 +1,31 @@
+[
+ {
+  "version": "3.0.1",
+  "date": "2026-12-18",
+  "title": "Arabian Nights",
+  "changes": [
+   "The game Road to Jerusalem is now called Arabian Nights. The launcher, the website, the phone app and the store show the new name."
+  ]
+ },
+ {
+  "version": "3.0.0",
+  "date": "2026-12-17",
+  "title": "Oasis by Caravan Games",
+  "changes": [
+   "The launcher is now Oasis by Caravan Games. Your old library, downloads and account carry over.",
+   "New Oasis Store with 20 free open-source games: SuperTuxKart, 0 A.D., The Battle for Wesnoth, Veloren, Luanti, OpenTTD, Endless Sky, OpenRA, Warzone 2100, Hedgewars, FreeCol, Unknown Horizons, Widelands, Xonotic, BZFlag, Teeworlds, FlightGear, Pioneer, Speed Dreams and Frozen Bubble.",
+   "Download manager with a queue, pause and resume, a speed limit and file checks.",
+   "Library scan for games already on this computer from Steam, Epic, GOG, itch.io and standalone apps.",
+   "Oasis accounts, profiles and sign-in with Touch ID and Windows Hello.",
+   "New Connection settings in the launcher, website and phone app: see which Oasis server you use, test an address (connected, wrong address or offline), and point Oasis at a server on your own computer. The public site at caravan-game.onrender.com is not deployed yet; the launcher default address stays the same.",
+   "Per-game reviews and discussions, unlockable profile pictures and backgrounds, smart collections, big-picture mode, 11 languages and a lightweight overlay.",
+   "The Oasis website, the Oasis phone app (PWA) and the Oasis Admin Mac app for the studio."
+  ]
+ },
+ {
+  "version": "2.3.1",
+  "date": "2026-01-01",
+  "title": "Caravan Games launcher (now Oasis)",
+  "changes": ["Incremental game updates from a versioned manifest, with a full-copy fallback.", "Arabian Nights and Play Chip Casino."]
+ }
+]
